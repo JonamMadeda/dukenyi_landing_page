@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nerea Shop — Shop management for Android</title>
+<meta name="description" content="Nerea Shop is an offline-first shop management app for Android: POS sales, stock, expenses and daily closing in Cash & M-Pesa, with owner and attendant accounts. Download the APK.">
+<meta property="og:title" content="Nerea Shop — Run your shop from your phone">
+<meta property="og:description" content="Sales, stock, expenses and daily closing in Cash & M-Pesa. Offline-first, with automatic update downloads.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235C3A21'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='%23FAF7F4' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #5C3A21;
+    --primary-dark: #3E2716;
+    --accent: #D97706;
+    --bg: #FFFFFF;
+    --surface: #FAF7F4;
+    --border: #E6DDD5;
+    --text: #1F1915;
+    --text-2: #6E6259;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.3px; text-decoration: none; }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 10px; background: var(--primary);
+    display: grid; place-items: center; color: #FAF7F4; font-weight: 800; font-size: 19px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--primary); color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 16px;
+    padding: 14px 26px; border-radius: 999px; border: none; cursor: pointer;
+    transition: background .15s ease, transform .15s ease;
+  }
+  .btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+  .btn.small { padding: 10px 18px; font-size: 14px; }
+  .btn.light { background: #fff; color: var(--primary); }
+  .btn.light:hover { background: var(--surface); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+
+  /* Hero */
+  .hero { background: linear-gradient(180deg, var(--surface) 0%, #fff 100%); overflow: hidden; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px;
+    align-items: center; padding: 72px 0 80px;
+  }
+  .eyebrow {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1.2px;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 16px;
+  }
+  h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.12; letter-spacing: -1px; font-weight: 800; }
+  h1 .hl { color: var(--primary); }
+  .lede { font-size: 18px; color: var(--text-2); margin: 18px 0 28px; max-width: 520px; }
+  .hero-cta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .meta { font-size: 13.5px; color: var(--text-2); margin-top: 14px; }
+  .meta strong { color: var(--text); font-weight: 600; }
+
+  .phones { position: relative; display: flex; justify-content: center; }
+  .phone {
+    width: min(300px, 72vw); aspect-ratio: 1180 / 2556;
+    border: 11px solid #201914; border-radius: 44px; overflow: hidden;
+    background: #fff; box-shadow: 0 32px 64px rgba(62,39,22,.28);
+    transform: rotate(-2deg);
+  }
+  .phone.smallphone {
+    position: absolute; right: 2%; bottom: -18px; width: min(168px, 42vw);
+    transform: rotate(3deg); border-width: 8px; border-radius: 32px;
+    box-shadow: 0 24px 48px rgba(62,39,22,.32);
+  }
+  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -0.6px; font-weight: 800; margin-bottom: 12px; }
+  .section-lede { color: var(--text-2); font-size: 17px; max-width: 640px; margin-bottom: 36px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 26px;
+  }
+  .card .icon {
+    width: 46px; height: 46px; border-radius: 13px; background: var(--primary);
+    display: grid; place-items: center; margin-bottom: 16px; color: #fff;
+  }
+  .card .icon svg { width: 24px; height: 24px; }
+  .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.2px; }
+  .card p { color: var(--text-2); font-size: 14.5px; }
+
+  .alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .step-num {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: grid; place-items: center; font-weight: 700; margin-bottom: 14px;
+  }
+  .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .role-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+  .role-card h3 { font-size: 19px; margin-bottom: 10px; }
+  .role-card ul { list-style: none; color: var(--text-2); font-size: 15px; }
+  .role-card li { padding: 6px 0 6px 26px; position: relative; }
+  .role-card li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .8px;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+  }
+
+  /* Download band */
+  .band { background: var(--primary); color: #fff; }
+  .band h2 { color: #fff; }
+  .band p { color: rgba(255,255,255,.82); max-width: 560px; margin-bottom: 26px; }
+  .band .meta { color: rgba(255,255,255,.7); }
+  .band .meta strong { color: #fff; }
+
+  footer { padding: 28px 0; border-top: 1px solid var(--border); }
+  .footer-in { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--text-2); font-size: 13.5px; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; padding: 48px 0 56px; text-align: center; }
+    .lede { margin-left: auto; margin-right: auto; }
+    .hero-cta { justify-content: center; }
+    .grid, .steps, .roles { grid-template-columns: 1fr; }
+    .phone.smallphone { right: 6%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="brand-mark">N</span> Nerea Shop</a>
+    <a class="btn small" href="app-release.apk" download="NereaShop-v1.0.0.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+      Download APK
+    </a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Android app · v1.0.0</span>
+      <h1>Run your shop from <span class="hl">your phone</span></h1>
+      <p class="lede">Sales, stock, expenses and daily closing for small shops — in Kenyan Shillings, Cash &amp; M-Pesa, with separate owner and attendant accounts. Works offline; syncs and updates when you're online.</p>
+      <div class="hero-cta">
+        <a class="btn" href="app-release.apk" download="NereaShop-v1.0.0.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+          Download the APK
+        </a>
+      </div>
+      <p class="meta"><strong class="apk-size">≈ 53 MB</strong> · Android 7+ · Free to install · <strong>Automatic updates built in</strong></p>
+    </div>
+    <div class="phones">
+      <div class="phone"><img src="assets/dashboard.png" alt="Nerea Shop owner dashboard showing today's sales, Cash and M-Pesa totals, and net profit"></div>
+      <div class="phone smallphone"><img src="assets/login.png" alt="Nerea Shop sign-in screen with owner and attendant modes"></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Everything your duka needs, in one app</h2>
+    <p class="section-lede">Built for how small shops actually trade — fast at the counter, clear at closing time, and honest about stock.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"/><path d="M3 7h18v3a3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1-3-3 3 3 0 0 1-3 3"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></div>
+        <h3>Fast POS selling</h3>
+        <p>Record sales in a tap — quantities, Cash or M-Pesa, attendant or owner — with voided-sale handling and a full sales history.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
+        <h3>Stock &amp; restocking</h3>
+        <p>Live stock levels with low-stock alerts, a restock checklist geared to twice your threshold, and monthly stock counts with variance adjustments.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div>
+        <h3>Daily closing</h3>
+        <p>Compare expected vs actual Cash and M-Pesa at close of day, and spot shortages or overages before they become losses.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></div>
+        <h3>Owner insights</h3>
+        <p>Today, week and month at a glance: total sales, Cash/M-Pesa split, net profit and margin, top sellers, and what needs restocking.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Owner &amp; attendant accounts</h3>
+        <p>Secure sign-in with role-based access: owners see everything and create attendant accounts; attendants only record sales and restocks.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 8-9.04 9.06a2.17 2.17 0 1 0 3.12 3.12L15 11"/><path d="m16 2 5 5"/><path d="m19.9 11.5 4.1-.9-.9 4.1-3.2-3.2Z"/><path d="m15 13 6.06-6.06"/><path d="m2 21 3-3"/></svg></div>
+        <h3>Offline-first, always current</h3>
+        <p>Everything works without internet and is stored on the device. Updates arrive automatically in-app — no re-downloading from store pages.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Up and running in three steps</h2>
+    <p class="section-lede">No app store account needed. The APK installs directly on Android.</p>
+    <div class="steps">
+      <div class="card">
+        <div class="step-num">1</div>
+        <h3>Download the APK</h3>
+        <p>Tap the download button on this page. The file is <span class="apk-size">≈ 53 MB</span> and installs on Android 7 and above.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">2</div>
+        <h3>Allow the install</h3>
+        <p>Android will ask you to allow installs from your browser. Confirm, then open the downloaded file to finish installing.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">3</div>
+        <h3>Sign in and trade</h3>
+        <p>Sign in with the account your shop owner (or developer) created for you — owner or attendant — and start recording sales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Two roles, clearly separated</h2>
+    <p class="section-lede">Accounts are created securely — attendants never sign themselves up.</p>
+    <div class="roles">
+      <div class="role-card">
+        <span class="tag">Shop owner</span>
+        <h3>Full control</h3>
+        <ul>
+          <li>Dashboard with profit, margins and top sellers</li>
+          <li>Expenses, stock purchases and financial details</li>
+          <li>Creates and manages attendant accounts</li>
+          <li>Daily tools: counts, closings, performance, backups</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <span class="tag">Attendant</span>
+        <h3>Counter-ready</h3>
+        <ul>
+          <li>Sign in only — account created by the shop owner</li>
+          <li>Record sales and view the restock list</li>
+          <li>No access to finances or account management</li>
+          <li>Simple dashboard focused on the day's stock needs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Get Nerea Shop on your phone</h2>
+    <p>Download the APK directly from this page. Once installed, the app checks for new versions itself and offers one-tap updates — you never have to hunt for the latest download again.</p>
+    <a class="btn light" href="app-release.apk" download="NereaShop-v1.0.0.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+      Download APK (v1.0.0)
+    </a>
+    <p class="meta"><span class="apk-size">≈ 53 MB</span> · Android 7+ · Automatic in-app updates</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>© <span id="year">2026</span> Nerea Shop</span>
+    <span>Offline-first shop management · Owner &amp; attendant accounts</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // Show the real APK size when the browser allows it.
+  fetch('app-release.apk', { method: 'HEAD' }).then(function (r) {
+    var size = r.headers.get('Content-Length');
+    if (size) {
+      var mb = Math.round((parseInt(size, 10) / (1024 * 1024)) * 10) / 10;
+      document.querySelectorAll('.apk-size').forEach(function (el) {
+        el.textContent = '≈ ' + mb + ' MB';
+      });
+    }
+  }).catch(function () { /* keep the static estimate */ });
+</script>
+
+</body>
+</html>
