@@ -151,7 +151,7 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#"><span class="brand-mark">D</span> Dukenyi</a>
-    <a class="btn small" href="Dukenyi-v2.3.2.apk" download="Dukenyi-v2.3.2.apk">
+    <a class="btn small apk-download" href="https://github.com/JonamMadeda/dukenyi_app/releases/latest/download/app-release.apk">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
       Download APK
     </a>
@@ -161,17 +161,16 @@
 <div class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Android app · v2.3.2</span>
+      <span class="eyebrow">Android app<span class="apk-version" data-prefix=" · "></span></span>
       <h1>Run your shop from <span class="hl">your phone</span></h1>
       <p class="lede">Sales, stock, expenses and daily closing for small shops — in Kenyan Shillings, Cash &amp; M-Pesa, with separate owner and attendant accounts. Works offline; syncs and updates when you're online.</p>
       <div class="hero-cta">
-        <a class="btn" href="Dukenyi-v2.3.2.apk" download="Dukenyi-v2.3.2.apk">
+        <a class="btn apk-download" href="https://github.com/JonamMadeda/dukenyi_app/releases/latest/download/app-release.apk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
           Download the APK
         </a>
       </div>
-      <p class="meta"><strong class="apk-size">≈ 53 MB</strong> · Android 7+ · Free to install · <strong>Automatic updates built in</strong></p>
-      <p class="meta">Smaller downloads: <a href="Dukenyi-v2.3.2-arm64-v8a.apk" download="Dukenyi-v2.3.2-arm64-v8a.apk">ARM64 (most modern phones, ≈19 MB)</a> · <a href="Dukenyi-v2.3.2-armeabi-v7a.apk" download="Dukenyi-v2.3.2-armeabi-v7a.apk">ARMv7 (older phones, ≈17 MB)</a></p>
+      <p class="meta"><strong class="apk-size">≈ 57 MB</strong> · Android 7+ · Free to install · <strong>Automatic updates built in</strong></p>
     </div>
     <div class="phones">
       <div class="phone"><img src="assets/dashboard.png" alt="Dukenyi owner dashboard showing today's sales, Cash and M-Pesa totals, and net profit"></div>
@@ -227,7 +226,7 @@
       <div class="card">
         <div class="step-num">1</div>
         <h3>Download the APK</h3>
-        <p>Tap the download button on this page. The file is <span class="apk-size">≈ 53 MB</span> and installs on Android 7 and above.</p>
+        <p>Tap the download button on this page. The file is <span class="apk-size">≈ 57 MB</span> and installs on Android 7 and above.</p>
       </div>
       <div class="card">
         <div class="step-num">2</div>
@@ -276,11 +275,11 @@
   <div class="wrap">
     <h2>Get Dukenyi on your phone</h2>
     <p>Download the APK directly from this page. Once installed, the app checks for new versions itself and offers one-tap updates — you never have to hunt for the latest download again.</p>
-    <a class="btn light" href="Dukenyi-v2.3.2.apk" download="Dukenyi-v2.3.2.apk">
+    <a class="btn light apk-download" href="https://github.com/JonamMadeda/dukenyi_app/releases/latest/download/app-release.apk">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
-      Download APK (v2.3.2)
+      Download APK<span class="apk-version" data-prefix=" (" data-suffix=")"></span>
     </a>
-    <p class="meta"><span class="apk-size">≈ 53 MB</span> · Android 7+ · Automatic in-app updates</p>
+    <p class="meta"><span class="apk-size">≈ 57 MB</span> · Android 7+ · Automatic in-app updates</p>
   </div>
 </section>
 
@@ -293,16 +292,38 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
-  // Show the real APK size when the browser allows it.
-  fetch('Dukenyi-v2.3.2.apk', { method: 'HEAD' }).then(function (r) {
-    var size = r.headers.get('Content-Length');
-    if (size) {
-      var mb = Math.round((parseInt(size, 10) / (1024 * 1024)) * 10) / 10;
+  // Fill in the latest release's version and real APK size when the GitHub
+  // API is reachable; the static fallbacks are used otherwise. The download
+  // buttons themselves always use releases/latest/download, so they stay
+  // current even if this request fails.
+  fetch('https://api.github.com/repos/JonamMadeda/dukenyi_app/releases/latest', {
+    headers: { 'Accept': 'application/vnd.github+json' }
+  }).then(function (r) {
+    if (!r.ok) throw new Error('GitHub API ' + r.status);
+    return r.json();
+  }).then(function (rel) {
+    if (rel.tag_name) {
+      document.querySelectorAll('.apk-version').forEach(function (el) {
+        el.textContent = (el.dataset.prefix || '') + rel.tag_name + (el.dataset.suffix || '');
+      });
+    }
+    var assets = rel.assets || [];
+    var asset = assets.filter(function (a) { return a.name === 'app-release.apk'; })[0]
+      || assets.filter(function (a) { return a.name.slice(-4) === '.apk'; })[0];
+    // Point the buttons at the latest release's actual APK asset, whatever
+    // it is named; the static latest/download href covers no-JS/API failures.
+    if (asset && asset.browser_download_url) {
+      document.querySelectorAll('.apk-download').forEach(function (el) {
+        el.href = asset.browser_download_url;
+      });
+    }
+    if (asset && asset.size) {
+      var mb = Math.round((asset.size / (1024 * 1024)) * 10) / 10;
       document.querySelectorAll('.apk-size').forEach(function (el) {
         el.textContent = '≈ ' + mb + ' MB';
       });
     }
-  }).catch(function () { /* keep the static estimate */ });
+  }).catch(function () { /* keep the static fallbacks */ });
 </script>
 
 </body>
